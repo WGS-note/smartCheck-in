@@ -1,0 +1,13 @@
+path: /root/autodl-tmp/smartCheck-in/data/test_data3
+train:
+  - images/train
+val:
+  - images/val
+test:
+  - images/test
+
+names:
+  0: id_card
+  1: person
+
+nc: 2

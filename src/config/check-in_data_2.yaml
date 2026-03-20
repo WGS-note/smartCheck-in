@@ -1,0 +1,13 @@
+path: /root/autodl-tmp/smartCheck-in/data/check-in_data_2
+train:
+  - images/train
+val:
+  - images/val
+test:
+  - images/test
+
+names:
+  0: id_card
+  1: person
+
+nc: 2

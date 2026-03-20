@@ -1,0 +1,33 @@
+model_path: "/root/autodl-tmp/smartCheck-in/ckpts/yolo26n.pt"
+
+train:
+  # data: "/root/autodl-tmp/smartCheck-in/src/config/test_data3.yaml"
+  # data: "/root/autodl-tmp/smartCheck-in/src/config/check-in_data_1.yaml"
+  data: "/root/autodl-tmp/smartCheck-in/src/config/check-in_data_2.yaml"
+  project: "smart_visit"
+  # name: "check-in_data_1"
+  name: "check-in_data_2"
+  imgsz: 1280
+  pretrained: true
+  verbose: true
+  amp: true
+  epochs: 120
+  batch: 64
+  patience: 20
+  close_mosaic: 15
+  # device: 0
+  device: [0, 1]
+
+hyp:
+  optimizer: "SGD"    # ['SGD', 'Adam', 'AdamW', 'RMSProp']
+  lr0: 0.01
+  lrf: 0.01
+  # warmup_epochs: 5.0
+
+export:
+  format: "onnx"
+  dynamic: true
+  simplify: true
+  device: "cpu"
+  # half: false
+  # int8: false

@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+
+  smartcheck-in_qdrant:
+    image: qdrant:latest
+    container_name: smartcheck-in_qdrant
+    restart: always
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    networks:
+      - smartcheckin_network
+
+  smartcheck-in_api:
+    build: .
+    image: smart-check-in/api:v1.0
+    container_name: smartcheck-in_api
+    restart: always
+    depends_on:
+      - smartcheck-in_qdrant
+    ports:
+      - "26006:26006"
+    volumes:
+      - ./assets:/smartCheck-in/assets
+      - ./ckpts:/smartCheck-in/ckpts
+      - ./data:/smartCheck-in/data
+      - ./logs:/smartCheck-in/logs
+    environment:
+      - QDRANT_URL=http://smartcheck-in_qdrant:6333
+      - TZ=Asia/Shanghai
+    networks:
+      - smartcheckin_network
+
+  image_browser:
+    image: nginx:alpine
+    container_name: smartcheck-in_browser
+    restart: always
+    ports:
+      - "26005:80"
+    volumes:
+      - ./data/raw_images:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - smartcheckin_network
+
+networks:
+  smartcheckin_network:
+    driver: bridge
